@@ -15,6 +15,8 @@ r = redis.Redis(
 
 print("Dequeuing values...")
 while True:
-    value = r.lpop(queue_name)
+    result = r.blpop(queue_name)
+    queue, value = result
+
     print(f"Dequeued value: {value}")
     time.sleep(1)

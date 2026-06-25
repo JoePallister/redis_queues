@@ -1,8 +1,10 @@
 import time
+from dotenv import load_dotenv
 import redis
 import random
 import os
 
+load_dotenv()
 queue_name = os.environ["QUEUE_NAME"]
 
 r = redis.Redis(
